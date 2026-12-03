@@ -1,0 +1,178 @@
+{
+  "name": "CDP Toolkit",
+  "package_name": "cdptk",
+  "version": "1.0.0",
+  "extension_author": "KingOfTheNOPs",
+  "original_author": "KingOfTheNOPs",
+  "repo_url": "https://github.com/KingOfTheNOPs/cdp-toolkit",
+  "depends_on": "coff-loader",
+  "commands": [
+    {
+      "name": "CDP Discover",
+      "command_name": "cdptk-discover",
+      "help": "Return CDP version details and the current target list.",
+      "long_help": "Example: forge_bof_cdptk-discover -port 9222",
+      "entrypoint": "disc",
+      "files": [{"os": "windows", "arch": "amd64", "path": "cdptk.mythic.x64.o"}],
+      "arguments": [{"name": "port", "desc": "Local CDP listener port", "type": "int", "optional": true, "default": 9222}]
+    },
+    {
+      "name": "CDP Tabs",
+      "command_name": "cdptk-tabs",
+      "help": "List browser targets and their complete target IDs.",
+      "long_help": "Example: forge_bof_cdptk-tabs -port 9222",
+      "entrypoint": "tabs",
+      "files": [{"os": "windows", "arch": "amd64", "path": "cdptk.mythic.x64.o"}],
+      "arguments": [{"name": "port", "desc": "Local CDP listener port", "type": "int", "optional": true, "default": 9222}]
+    },
+    {
+      "name": "CDP Cookies",
+      "command_name": "cdptk-cookies",
+      "help": "Return browser cookies, optionally restricted to a host suffix.",
+      "long_help": "Example: forge_bof_cdptk-cookies -port 9222 -host *.service-now.com",
+      "entrypoint": "cookie",
+      "files": [{"os": "windows", "arch": "amd64", "path": "cdptk.mythic.x64.o"}],
+      "arguments": [
+        {"name": "port", "desc": "Local CDP listener port", "type": "int", "optional": true, "default": 9222},
+        {"name": "host", "desc": "Optional hostname or leading wildcard filter", "type": "string", "optional": true, "default": ""}
+      ]
+    },
+    {
+      "name": "CDP New Page",
+      "command_name": "cdptk-page-new",
+      "help": "Open a browser page in visible, background, hidden, or isolated mode.",
+      "long_help": "Example: forge_bof_cdptk-page-new -port 9222 -url https://example.com -mode hidden",
+      "entrypoint": "pgnew",
+      "files": [{"os": "windows", "arch": "amd64", "path": "cdptk.mythic.x64.o"}],
+      "arguments": [
+        {"name": "port", "desc": "Local CDP listener port", "type": "int", "optional": true, "default": 9222},
+        {"name": "url", "desc": "URL to open", "type": "string", "optional": false, "default": "about:blank"},
+        {"name": "mode", "desc": "visible, background, hidden, or isolated", "type": "string", "optional": true, "default": "visible"}
+      ]
+    },
+    {
+      "name": "CDP Close Page",
+      "command_name": "cdptk-page-close",
+      "help": "Close a browser target.",
+      "long_help": "Example: forge_bof_cdptk-page-close -port 9222 -target <target-id>",
+      "entrypoint": "pgclose",
+      "files": [{"os": "windows", "arch": "amd64", "path": "cdptk.mythic.x64.o"}],
+      "arguments": [
+        {"name": "port", "desc": "Local CDP listener port", "type": "int", "optional": true, "default": 9222},
+        {"name": "target", "desc": "Target ID or target selector", "type": "string", "optional": false, "default": ""}
+      ]
+    },
+    {
+      "name": "CDP Browser Contexts",
+      "command_name": "cdptk-contexts",
+      "help": "List browser context IDs.",
+      "long_help": "Example: forge_bof_cdptk-contexts -port 9222",
+      "entrypoint": "ctxs",
+      "files": [{"os": "windows", "arch": "amd64", "path": "cdptk.mythic.x64.o"}],
+      "arguments": [{"name": "port", "desc": "Local CDP listener port", "type": "int", "optional": true, "default": 9222}]
+    },
+    {
+      "name": "CDP Dispose Context",
+      "command_name": "cdptk-context-dispose",
+      "help": "Dispose an isolated browser context and its pages.",
+      "long_help": "Example: forge_bof_cdptk-context-dispose -port 9222 -context <context-id>",
+      "entrypoint": "ctxdel",
+      "files": [{"os": "windows", "arch": "amd64", "path": "cdptk.mythic.x64.o"}],
+      "arguments": [
+        {"name": "port", "desc": "Local CDP listener port", "type": "int", "optional": true, "default": 9222},
+        {"name": "context", "desc": "Browser context ID", "type": "string", "optional": false, "default": ""}
+      ]
+    },
+    {
+      "name": "CDP Screenshot",
+      "command_name": "cdptk-screenshot",
+      "help": "Capture a viewport or full-page PNG screenshot.",
+      "long_help": "Example: forge_bof_cdptk-screenshot -port 9222 -target <target-id> -full-page 1",
+      "entrypoint": "screen",
+      "files": [{"os": "windows", "arch": "amd64", "path": "cdptk.mythic.x64.o"}],
+      "arguments": [
+        {"name": "port", "desc": "Local CDP listener port", "type": "int", "optional": true, "default": 9222},
+        {"name": "target", "desc": "Target ID, title, URL text, or one-based index", "type": "string", "optional": false, "default": ""},
+        {"name": "full-page", "desc": "Set to 1 for a full-page capture", "type": "int", "optional": true, "default": 0}
+      ]
+    },
+    {
+      "name": "CDP Snapshot",
+      "command_name": "cdptk-snapshot",
+      "help": "Return an accessibility-tree or DOM snapshot.",
+      "long_help": "Example: forge_bof_cdptk-snapshot -port 9222 -target <target-id> -kind dom",
+      "entrypoint": "snap",
+      "files": [{"os": "windows", "arch": "amd64", "path": "cdptk.mythic.x64.o"}],
+      "arguments": [
+        {"name": "port", "desc": "Local CDP listener port", "type": "int", "optional": true, "default": 9222},
+        {"name": "target", "desc": "Target ID or target selector", "type": "string", "optional": false, "default": ""},
+        {"name": "kind", "desc": "ax or dom", "type": "string", "optional": true, "default": "ax"}
+      ]
+    },
+    {
+      "name": "CDP Load Extension",
+      "command_name": "cdptk-extension-load",
+      "help": "Load an unpacked browser extension from an endpoint directory.",
+      "long_help": "Example: forge_bof_cdptk-extension-load -port 9222 -path C:\\Path\\To\\Extension -incognito 0",
+      "entrypoint": "extload",
+      "files": [{"os": "windows", "arch": "amd64", "path": "cdptk.mythic.x64.o"}],
+      "arguments": [
+        {"name": "port", "desc": "Local CDP listener port", "type": "int", "optional": true, "default": 9222},
+        {"name": "path", "desc": "Absolute endpoint path containing manifest.json", "type": "string", "optional": false, "default": ""},
+        {"name": "incognito", "desc": "Set to 1 to enable the extension in incognito", "type": "int", "optional": true, "default": 0}
+      ]
+    },
+    {
+      "name": "CDP Bookmarks",
+      "command_name": "cdptk-bookmarks",
+      "help": "Return browser bookmark metadata.",
+      "long_help": "Example: forge_bof_cdptk-bookmarks -port 9222",
+      "entrypoint": "bmarks",
+      "files": [{"os": "windows", "arch": "amd64", "path": "cdptk.mythic.x64.o"}],
+      "arguments": [{"name": "port", "desc": "Local CDP listener port", "type": "int", "optional": true, "default": 9222}]
+    },
+    {
+      "name": "CDP History",
+      "command_name": "cdptk-history",
+      "help": "Return browser history, optionally filtered by text.",
+      "long_help": "Example: forge_bof_cdptk-history -port 9222 -query servicenow",
+      "entrypoint": "hist",
+      "files": [{"os": "windows", "arch": "amd64", "path": "cdptk.mythic.x64.o"}],
+      "arguments": [
+        {"name": "port", "desc": "Local CDP listener port", "type": "int", "optional": true, "default": 9222},
+        {"name": "query", "desc": "Optional case-insensitive title or URL filter", "type": "string", "optional": true, "default": ""}
+      ]
+    },
+    {
+      "name": "CDP Saved Password Metadata",
+      "command_name": "cdptk-saved-passwords",
+      "help": "Return browser saved-password entry metadata.",
+      "long_help": "Example: forge_bof_cdptk-saved-passwords -port 9222",
+      "entrypoint": "savpwd",
+      "files": [{"os": "windows", "arch": "amd64", "path": "cdptk.mythic.x64.o"}],
+      "arguments": [{"name": "port", "desc": "Local CDP listener port", "type": "int", "optional": true, "default": 9222}]
+    },
+    {
+      "name": "CDP Extensions",
+      "command_name": "cdptk-extensions",
+      "help": "Return installed browser-extension metadata.",
+      "long_help": "Example: forge_bof_cdptk-extensions -port 9222",
+      "entrypoint": "exts",
+      "files": [{"os": "windows", "arch": "amd64", "path": "cdptk.mythic.x64.o"}],
+      "arguments": [{"name": "port", "desc": "Local CDP listener port", "type": "int", "optional": true, "default": 9222}]
+    },
+    {
+      "name": "CDP Eval File",
+      "command_name": "cdptk-eval-file",
+      "help": "Evaluate an operator-selected JavaScript file in an exact page target.",
+      "long_help": "Example: forge_bof_cdptk-eval-file -port 9222 -target <target-id> -script <file>",
+      "entrypoint": "eval",
+      "files": [{"os": "windows", "arch": "amd64", "path": "cdptk.mythic.x64.o"}],
+      "arguments": [
+        {"name": "port", "desc": "Local CDP listener port", "type": "int", "optional": true, "default": 9222},
+        {"name": "target", "desc": "Complete target ID returned by cdptk-tabs", "type": "string", "optional": false, "default": ""},
+        {"name": "script", "desc": "JavaScript file to evaluate, maximum 65535 bytes", "type": "file", "optional": false, "default": ""}
+      ]
+    }
+  ]
+}

@@ -38,6 +38,35 @@ cdptk-eval-file <port> <exact-target-id> <local-js-file>
 
 The CNA reads the JavaScript locally and sends its contents in the packed BOF arguments; the target does not read or create a script file. The script is limited to 65535 bytes, the complete target ID is required to avoid evaluating in an unintended page, and the CDP response is downloaded as `cdptk-eval.json`. `Runtime.evaluate` uses `awaitPromise`, `returnByValue`, and `userGesture`. Protocol errors and JavaScript exception details are downloaded rather than printed to the Beacon console.
 
+## Mythic Forge
+
+`extension.json` is a bundled Forge manifest. It registers a friendly command
+for every Toolkit operation while all commands reuse one
+`cdptk.mythic.x64.o` object. Each command selects a compact BOF entrypoint such
+as `tabs`, `cookie`, or `eval`; a separate object is not built for every
+command. These wrappers call the descriptive `go_*` implementations in the
+source and stay within the short-name constraints of older COFF loaders. The
+standard `cdptk_bof.o` remains the Cobalt Strike build.
+
+The Mythic build is compiled with `MYTHIC_COFF`. It omits the
+`BeaconDownload` dependency and returns text and JSON artifacts directly in
+task output. Binary artifacts such as PNG screenshots are returned as base64
+text. The naming is intentionally payload-type neutral so any Mythic agent
+with compatible Forge COFF support can use the same object.
+
+Example Forge aliases are:
+
+```text
+forge_bof_cdptk-discover -port 9222
+forge_bof_cdptk-tabs -port 9222
+forge_bof_cdptk-cookies -port 9222 -host *.service-now.com
+```
+
+For `forge_bof_cdptk-eval-file`, Forge's file parameter embeds the selected
+JavaScript bytes directly in the packed BOF arguments; it does not write the
+script to the target. The BOF accepts both this raw buffer representation and
+the null-terminated string representation produced by the Cobalt Strike CNA.
+
 Screenshot, snapshot, and WebUI collector results are returned with `BeaconDownload`; other JSON results are emitted as UTF-8 output. No target-side output files are created by the BOF.
 
 For TrustedSec COFFLoader testing, generate the packed argument blob with:
